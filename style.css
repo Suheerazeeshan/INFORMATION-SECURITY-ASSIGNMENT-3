@@ -1,0 +1,64 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* Inputs and controls */
+input, select, button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 6px;
+    border: none;
+}
+
+/* Button styling */
+button {
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+/* Table styling */
+table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 80%;
+    margin-top: 20px;
+    background: #111827;
+}
+
+th {
+    background: #1e293b;
+}
+
+th, td {
+    border: 1px solid white;
+    padding: 8px;
+}
+
+tr:hover {
+    background: #1e293b;
+}
+.chart-container {
+    width: 300px;
+    height: 300px;
+    margin: 20px auto;
+    background: #111827;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#chart {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}

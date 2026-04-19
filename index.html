@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Security Tool</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- ✅ ADD THIS (Chart.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>🔐 Network Security Scanner</h1>
+
+<input id="target" placeholder="Enter IP (e.g., 127.0.0.1)">
+<select id="scanType">
+    <option value="TCP">TCP SYN</option>
+    <option value="UDP">UDP</option>
+    <option value="FULL">Full Connect</option>
+</select>
+
+<button onclick="startScan()">Start Scan</button>
+
+<table id="results">
+    <tr>
+        <th>IP</th>
+        <th>Port</th>
+        <th>Protocol</th>
+        <th>Status</th>
+    </tr>
+</table>
+
+<!-- ✅ ADD GRAPH SECTION -->
+<div class="chart-container">
+    <canvas id="chart"></canvas>
+</div>
+
+<h2>🔥 Firewall Rules</h2>
+
+<input id="ip" placeholder="IP or any">
+<input id="port" placeholder="Port or any">
+<input id="protocol" placeholder="tcp/udp/any">
+
+<select id="action">
+    <option value="allow">Allow</option>
+    <option value="deny">Deny</option>
+</select>
+
+<button onclick="addRule()">Add Rule</button>
+
+<h3>Test Packet</h3>
+<button onclick="checkTraffic()">Check</button>
+
+<p id="result"></p>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
