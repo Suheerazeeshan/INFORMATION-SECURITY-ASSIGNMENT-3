@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify, render_template
+import scanner   # ✅ import your scanner.py
 
 app = Flask(__name__)
 
@@ -11,7 +12,7 @@ def home():
 
 
 # ========================
-# SCAN ROUTE
+# SCAN ROUTE (REAL NMAP)
 # ========================
 @app.route("/scan", methods=["POST"])
 def scan():
@@ -23,13 +24,12 @@ def scan():
     print("Scan Target:", target)
     print("Scan Type:", scan_type)
 
-    # Fake scan data (replace later with real scanning logic)
-    results = [
-        {"ip": target, "port": 80, "protocol": "TCP", "state": "open"},
-        {"ip": target, "port": 443, "protocol": "TCP", "state": "closed"},
-        {"ip": target, "port": 22, "protocol": "TCP", "state": "open"},
-        {"ip": target, "port": 21, "protocol": "TCP", "state": "closed"}
-    ]
+    try:
+        # ✅ Call scanner.py to run real Nmap
+        results = scanner.scan_target(target, scan_type)
+    except Exception as e:
+        print("Scan error:", e)
+        return jsonify({"error": str(e)}), 500
 
     return jsonify(results)
 
@@ -47,10 +47,10 @@ firewall_rules = []
 def add_rule():
     data = request.get_json()
 
-    ip = data.get("ip")
-    port = data.get("port")
-    protocol = data.get("protocol")
-    action = data.get("action")
+    ip = str(data.get("ip")).lower()
+    port = str(data.get("port")).lower()
+    protocol = str(data.get("protocol")).lower()
+    action = str(data.get("action")).lower()
 
     print("Rule Added:", ip, port, protocol, action)
 
@@ -76,15 +76,15 @@ def add_rule():
 def check():
     data = request.get_json()
 
-    ip = data.get("ip")
-    port = data.get("port")
-    protocol = data.get("protocol")
+    ip = str(data.get("ip")).lower()
+    port = str(data.get("port")).lower()
+    protocol = str(data.get("protocol")).lower()
 
     print("Checking:", ip, port, protocol)
 
-    result = "allowed"
+    result = "allow"  # default
 
-    # simple rule matching logic
+    # ✅ Normalize values before comparing
     for rule in firewall_rules:
         if (rule["ip"] == ip or rule["ip"] == "any") and \
            (rule["port"] == port or rule["port"] == "any") and \
